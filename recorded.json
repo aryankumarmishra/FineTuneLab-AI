@@ -1,0 +1,1697 @@
+{
+  "rows": [
+    {
+      "category": "Algorithms",
+      "family": "binary-search",
+      "prompt": "Explain binary search using Python.",
+      "answer": "Binary search halves a sorted search interval on every comparison. Start with lo = 0 and hi = len(items). While lo < hi, check the midpoint. If items[mid] < target, move lo to mid + 1. Otherwise move hi to mid. The final index is the first possible match. This takes O(log n) comparisons.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "3e3aa7d70cfe",
+      "split": "train",
+      "tokens": 111
+    },
+    {
+      "category": "Code generation",
+      "family": "palindrome",
+      "prompt": "Write a Python function to detect a palindrome, ignoring case.",
+      "answer": "```python\ndef is_palindrome(text):\n    folded = text.casefold()\n    return folded == folded[::-1]\n```\nThe slice reverses the string. Spaces and punctuation count as characters.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "909e0dd2b45b",
+      "split": "train",
+      "tokens": 86
+    },
+    {
+      "category": "Debugging",
+      "family": "mutable-default",
+      "prompt": "Why does my function remember the contents of its default list?",
+      "answer": "Python evaluates default arguments once when it creates the function. Use None as the default and allocate a new list inside the function when the argument is None.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "8903349bb269",
+      "split": "test",
+      "tokens": 76
+    },
+    {
+      "category": "Error explanations",
+      "family": "key-error",
+      "prompt": "Why does settings['theme'] raise KeyError?",
+      "answer": "The dictionary has no key named 'theme'. Use settings.get('theme', 'light') if a default is appropriate. Use membership testing when a missing key and a value of None mean different things.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "ed898cd2c435",
+      "split": "train",
+      "tokens": 83
+    },
+    {
+      "category": "Concepts",
+      "family": "oop",
+      "prompt": "Explain object-oriented programming in Python.",
+      "answer": "A class describes the data and methods of its instances. For a Counter class, each instance can keep its own count in self.value and update it with an increment method.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "9600f3c5c05b",
+      "split": "train",
+      "tokens": 76
+    },
+    {
+      "category": "Tutorials",
+      "family": "text-file",
+      "prompt": "How do I read a UTF-8 text file one line at a time?",
+      "answer": "```python\nwith open('notes.txt', encoding='utf-8') as stream:\n    for line in stream:\n        print(line.rstrip('\\n'))\n```\nThe context manager closes the file when the block ends. Iteration avoids loading the entire file at once.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "f5fe1177fae2",
+      "split": "test",
+      "tokens": 104
+    },
+    {
+      "category": "Data structures",
+      "family": "queue",
+      "prompt": "Which Python collection should I use for a first-in, first-out queue?",
+      "answer": "Use collections.deque. Add items with append and remove the oldest with popleft. Both operations take constant time at the ends.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "153e7bcdf9da",
+      "split": "train",
+      "tokens": 75
+    },
+    {
+      "category": "Algorithms",
+      "family": "stable-sort",
+      "prompt": "How can I sort records by score and preserve ties?",
+      "answer": "Use sorted(records, key=lambda row: row['score']). Python's sort is stable, so records with equal keys keep their relative input order.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "92c2983f747d",
+      "split": "train",
+      "tokens": 74
+    },
+    {
+      "category": "Debugging",
+      "family": "list-alias",
+      "prompt": "Why does changing one row in [[0] * 3] * 2 change both?",
+      "answer": "The outer repetition copies references to the same list. Construct each row independently with [[0] * 3 for _ in range(2)].",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "4a4c1a931126",
+      "split": "validation",
+      "tokens": 81
+    },
+    {
+      "category": "Error explanations",
+      "family": "unpacking",
+      "prompt": "What causes ValueError: too many values to unpack?",
+      "answer": "The iterable contains more elements than there are target names. Match the number of names, or use a starred target such as first, *rest = items.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "6912181bf5d8",
+      "split": "train",
+      "tokens": 75
+    },
+    {
+      "category": "Concepts",
+      "family": "generators",
+      "prompt": "What does yield do in a Python function?",
+      "answer": "Calling a generator function returns an iterator. Each next call runs until a yield, returns its value, and suspends the local state for the next iteration.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "beae59fae1b7",
+      "split": "train",
+      "tokens": 74
+    },
+    {
+      "category": "Tutorials",
+      "family": "enumerate",
+      "prompt": "Show me how to number items starting at one.",
+      "answer": "```python\nfor number, name in enumerate(['Ada', 'Lin'], start=1):\n    print(number, name)\n```\nenumerate returns an index and a value together.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "cb0665eac03b",
+      "split": "train",
+      "tokens": 80
+    },
+    {
+      "category": "Code generation",
+      "family": "flatten",
+      "prompt": "Flatten a sequence of lists by exactly one level.",
+      "answer": "```python\ndef flatten_once(rows):\n    return [item for row in rows for item in row]\n```\nThe outer loop visits each row. The inner loop contributes each item in order.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "48fcc5e3b380",
+      "split": "test",
+      "tokens": 84
+    },
+    {
+      "category": "Data structures",
+      "family": "set-membership",
+      "prompt": "How can I check membership repeatedly in a collection of unique names?",
+      "answer": "Build a set once and use name in names. Set lookup has expected constant time for hashable keys. A set does not preserve a sequence's positional indexing.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "47ceb443553e",
+      "split": "train",
+      "tokens": 79
+    },
+    {
+      "category": "Algorithms",
+      "family": "prefix-sum",
+      "prompt": "How do prefix sums help with range sums?",
+      "answer": "Store prefix[0] = 0 and append the running sum after each value. Then sum(values[left:right]) equals prefix[right] - prefix[left]. Preprocessing takes O(n), and each query takes O(1).",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "f93770511f4f",
+      "split": "train",
+      "tokens": 88
+    },
+    {
+      "category": "Debugging",
+      "family": "iterator-exhaustion",
+      "prompt": "Why is my second loop over a generator empty?",
+      "answer": "The first loop consumes the generator. Construct a new generator for a second pass, or materialize the values if they fit in memory.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "9238b2ceb1ce",
+      "split": "train",
+      "tokens": 71
+    },
+    {
+      "category": "Error explanations",
+      "family": "index-error",
+      "prompt": "Why is values[len(values)] an invalid index?",
+      "answer": "A sequence of length n has nonnegative indices from 0 through n - 1. Use values[-1] for the final item after checking that the sequence is nonempty.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "f7469ddad632",
+      "split": "train",
+      "tokens": 80
+    },
+    {
+      "category": "Concepts",
+      "family": "comprehensions",
+      "prompt": "What order do filters run in a list comprehension?",
+      "answer": "In [x*x for x in items if x > 0], Python visits each item, checks the condition, and evaluates x*x only for items that pass.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "9652b15efb3e",
+      "split": "train",
+      "tokens": 77
+    },
+    {
+      "category": "Tutorials",
+      "family": "zip-pairs",
+      "prompt": "Pair two sequences and detect a length mismatch.",
+      "answer": "```python\nfor name, score in zip(names, scores, strict=True):\n    print(name, score)\n```\nOn Python 3.10 and later, strict=True raises ValueError if one iterable ends first.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "9e9f565788aa",
+      "split": "train",
+      "tokens": 87
+    },
+    {
+      "category": "Data structures",
+      "family": "stack",
+      "prompt": "How do I use a list as a stack?",
+      "answer": "Call append to push and pop to remove the most recent item. Check the list before popping if an empty stack is possible.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "a1c3c713d4a6",
+      "split": "train",
+      "tokens": 69
+    },
+    {
+      "category": "Algorithms",
+      "family": "gcd",
+      "prompt": "Explain Euclid's algorithm with Python.",
+      "answer": "```python\ndef gcd(a, b):\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b\n    return a\n```\nReplacing (a, b) with (b, a mod b) preserves their common divisors.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "8534ed378a33",
+      "split": "train",
+      "tokens": 104
+    },
+    {
+      "category": "Code generation",
+      "family": "character-count",
+      "prompt": "Count occurrences of each character in a string.",
+      "answer": "```python\nfrom collections import Counter\n\ndef frequencies(text):\n    return dict(Counter(text))\n```",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "b1d25bd959ce",
+      "split": "validation",
+      "tokens": 63
+    },
+    {
+      "category": "Concepts",
+      "family": "scope",
+      "prompt": "What does nonlocal mean?",
+      "answer": "Inside a nested function, nonlocal makes assignment target an existing binding in an enclosing function scope. It lets a closure update that binding.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "47c2e3a5dfa3",
+      "split": "train",
+      "tokens": 67
+    },
+    {
+      "category": "Debugging",
+      "family": "return-append",
+      "prompt": "Why did assigning xs = xs.append(3) lose my list?",
+      "answer": "list.append mutates the list and returns None. Call xs.append(3) without reassigning xs.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "b6cba1498b84",
+      "split": "train",
+      "tokens": 70
+    },
+    {
+      "category": "Error explanations",
+      "family": "unhashable",
+      "prompt": "Why can't a mutable list be a dictionary key?",
+      "answer": "Dictionary keys need a stable hash and equality behavior. A list is unhashable. A tuple can serve as a key if every element is hashable.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "81725710afdf",
+      "split": "train",
+      "tokens": 76
+    },
+    {
+      "category": "Tutorials",
+      "family": "contextmanager",
+      "prompt": "How does a with block manage a resource?",
+      "answer": "Python calls __enter__ before the body and __exit__ when leaving it, including when an exception occurs. A file object uses this protocol to close the file.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "d63d0867b813",
+      "split": "train",
+      "tokens": 76
+    },
+    {
+      "category": "Code generation",
+      "family": "chunk-list",
+      "prompt": "Split a list into consecutive groups of size k.",
+      "answer": "```python\ndef chunks(items, k):\n    if k <= 0:\n        raise ValueError('k must be positive')\n    return [items[i:i+k] for i in range(0, len(items), k)]\n```",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "b98a0ac79f24",
+      "split": "validation",
+      "tokens": 90
+    },
+    {
+      "category": "Data structures",
+      "family": "tuple",
+      "prompt": "When should I use a tuple?",
+      "answer": "Use a tuple for a fixed sequence of related values. Its length and element references cannot be changed after creation. A mutable object inside a tuple can still change.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "9edac0deb3c2",
+      "split": "train",
+      "tokens": 73
+    },
+    {
+      "category": "Algorithms",
+      "family": "linear-search",
+      "prompt": "How can I find the first matching position in an unsorted sequence?",
+      "answer": "Loop over enumerate(items), returning the index of the first equal value. Return a documented sentinel if the loop ends. This takes O(n) comparisons in the worst case.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "b279ff873698",
+      "split": "validation",
+      "tokens": 82
+    },
+    {
+      "category": "Concepts",
+      "family": "exceptions",
+      "prompt": "When does a try block's else clause run?",
+      "answer": "It runs when control reaches the end of the try block without an exception or an early exit. Exceptions raised inside else are outside the preceding except handlers.",
+      "source": "FineTuneLab curriculum",
+      "license": "MIT",
+      "id": "475b7b199a22",
+      "split": "test",
+      "tokens": 74
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.fmean",
+      "prompt": "What does statistics.fmean do in Python?",
+      "answer": "Convert data to floats and compute the arithmetic mean.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L490",
+      "id": "19d2fefd10dd",
+      "split": "train",
+      "tokens": 53
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.geometric_mean",
+      "prompt": "What does statistics.geometric_mean do in Python?",
+      "answer": "Convert data to floats and compute the geometric mean.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L526",
+      "id": "6b96dacf7ce3",
+      "split": "test",
+      "tokens": 54
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.median",
+      "prompt": "What does statistics.median do in Python?",
+      "answer": "Return the median (middle value) of numeric data.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L601",
+      "id": "4c143bb1bb86",
+      "split": "train",
+      "tokens": 53
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.median_grouped",
+      "prompt": "What does statistics.median_grouped do in Python?",
+      "answer": "Estimates the median for numeric data binned around the midpoints of consecutive, fixed-width intervals.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L666",
+      "id": "e1cd9430d26a",
+      "split": "train",
+      "tokens": 64
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.mode",
+      "prompt": "What does statistics.mode do in Python?",
+      "answer": "Return the most common data point from discrete or nominal data.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L738",
+      "id": "09eaa273f1c6",
+      "split": "train",
+      "tokens": 54
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.multimode",
+      "prompt": "What does statistics.multimode do in Python?",
+      "answer": "Return a list of the most frequently occurring values.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L768",
+      "id": "d974b514119c",
+      "split": "train",
+      "tokens": 54
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.quantiles",
+      "prompt": "What does statistics.quantiles do in Python?",
+      "answer": "Divide *data* into *n* continuous intervals with equal probability.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L825",
+      "id": "67c9883dde90",
+      "split": "validation",
+      "tokens": 58
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.stdev",
+      "prompt": "What does statistics.stdev do in Python?",
+      "answer": "Return the square root of the sample variance.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L959",
+      "id": "5769b897a0f6",
+      "split": "train",
+      "tokens": 52
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.pstdev",
+      "prompt": "What does statistics.pstdev do in Python?",
+      "answer": "Return the square root of the population variance.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L977",
+      "id": "02502d3b33ad",
+      "split": "train",
+      "tokens": 53
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.linear_regression",
+      "prompt": "What does statistics.linear_regression do in Python?",
+      "answer": "Slope and intercept for simple linear regression.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1094",
+      "id": "9ef8e5ba5614",
+      "split": "train",
+      "tokens": 52
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.from_samples do in Python?",
+      "answer": "Make a normal distribution instance from sample data.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1254",
+      "id": "c833fa2a4452",
+      "split": "train",
+      "tokens": 54
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.samples do in Python?",
+      "answer": "Generate *n* samples for a given mean and standard deviation.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1258",
+      "id": "0164005915a4",
+      "split": "train",
+      "tokens": 57
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.pdf do in Python?",
+      "answer": "Probability density function. P(x <= X < x+dx) / dx",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1264",
+      "id": "894cbe6612ca",
+      "split": "train",
+      "tokens": 59
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.inv_cdf do in Python?",
+      "answer": "Inverse cumulative distribution function. x : P(X <= x) = p",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1278",
+      "id": "c2a55748ca2d",
+      "split": "train",
+      "tokens": 60
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.quantiles do in Python?",
+      "answer": "Divide into *n* continuous intervals with equal probability.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1292",
+      "id": "f8337a694678",
+      "split": "train",
+      "tokens": 57
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.overlap do in Python?",
+      "answer": "Compute the overlapping coefficient (OVL) between two normal distributions.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1303",
+      "id": "8f7f2b5efd14",
+      "split": "train",
+      "tokens": 58
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.zscore do in Python?",
+      "answer": "Compute the Standard Score. (x - mean) / stdev",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1337",
+      "id": "13f94a5d81b0",
+      "split": "train",
+      "tokens": 58
+    },
+    {
+      "category": "Python reference",
+      "family": "statistics.NormalDist",
+      "prompt": "What does statistics.NormalDist.stdev do in Python?",
+      "answer": "Standard deviation of the normal distribution.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/statistics.py#L1368",
+      "id": "4b5cb43ec810",
+      "split": "train",
+      "tokens": 52
+    },
+    {
+      "category": "Python reference",
+      "family": "textwrap.wrap",
+      "prompt": "What does textwrap.wrap do in Python?",
+      "answer": "Wrap a single paragraph of text, returning a list of wrapped lines.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/textwrap.py#L373",
+      "id": "6b343a731d9f",
+      "split": "train",
+      "tokens": 57
+    },
+    {
+      "category": "Python reference",
+      "family": "textwrap.fill",
+      "prompt": "What does textwrap.fill do in Python?",
+      "answer": "Fill a single paragraph of text, returning a new string.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/textwrap.py#L386",
+      "id": "4183af56e53a",
+      "split": "train",
+      "tokens": 55
+    },
+    {
+      "category": "Python reference",
+      "family": "textwrap.shorten",
+      "prompt": "What does textwrap.shorten do in Python?",
+      "answer": "Collapse and truncate the given text to fit in the given width.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/textwrap.py#L398",
+      "id": "388a7d562567",
+      "split": "train",
+      "tokens": 57
+    },
+    {
+      "category": "Python reference",
+      "family": "textwrap.dedent",
+      "prompt": "What does textwrap.dedent do in Python?",
+      "answer": "Remove any common leading whitespace from every line in `text`.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/textwrap.py#L419",
+      "id": "9c0edfe1c71c",
+      "split": "train",
+      "tokens": 57
+    },
+    {
+      "category": "Python reference",
+      "family": "textwrap.indent",
+      "prompt": "What does textwrap.indent do in Python?",
+      "answer": "Adds 'prefix' to the beginning of selected lines in 'text'.",
+      "source": "CPython 3.12.8",
+      "license": "PSF-2.0",
+      "origin": "https://raw.githubusercontent.com/python/cpython/2dc476bcb9142cd25d7e1d52392b73a3dcdf1756/Lib/textwrap.py#L470",
+      "id": "de4bf2ed7ed3",
+      "split": "train",
+      "tokens": 57
+    }
+  ],
+  "/dataset/stats": {
+    "total": 53,
+    "splits": {
+      "train": 43,
+      "validation": 5,
+      "test": 5
+    },
+    "categories": {
+      "Algorithms": 5,
+      "Code generation": 4,
+      "Debugging": 4,
+      "Error explanations": 4,
+      "Concepts": 5,
+      "Tutorials": 4,
+      "Data structures": 4,
+      "Python reference": 23
+    },
+    "sources": {
+      "FineTuneLab curriculum": 30,
+      "CPython 3.12.8": 23
+    },
+    "total_tokens": 3690,
+    "rejections": {},
+    "seed": 42,
+    "digest": "17f0a9e9bc37b1cffa01ee56bc1d7d828f8b23e93e7d591636a6904571881346",
+    "tokenizer": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+    "lengths": [
+      {
+        "range": "32–63",
+        "count": 23
+      },
+      {
+        "range": "64–95",
+        "count": 27
+      },
+      {
+        "range": "96–127",
+        "count": 3
+      }
+    ]
+  },
+  "/training/history": {
+    "runs": [
+      {
+        "id": "python-lora-pilot",
+        "status": "completed",
+        "config": {
+          "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+          "method": "lora",
+          "rank": 16,
+          "alpha": 32,
+          "dropout": 0.05,
+          "learning_rate": 0.0002,
+          "epochs": 1,
+          "batch_size": 1,
+          "gradient_accumulation": 2,
+          "max_length": 192,
+          "seed": 42,
+          "max_steps": -1,
+          "eval_steps": 4,
+          "save_steps": 8,
+          "checkpointing": true,
+          "targets": [
+            "q_proj",
+            "v_proj"
+          ],
+          "optimizer": "adamw_torch",
+          "warmup_ratio": 0,
+          "scheduler": "linear"
+        },
+        "model_revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+        "dataset_digest": "17f0a9e9bc37b1cffa01ee56bc1d7d828f8b23e93e7d591636a6904571881346",
+        "hardware": {
+          "device": "cpu",
+          "name": "CPU",
+          "vram_bytes": null,
+          "bf16": false
+        },
+        "started_at": "2026-12-06T18:22:19.057781+00:00",
+        "started_unix": 1796581339.0577946,
+        "step": 21,
+        "logs": [
+          {
+            "loss": 3.5181,
+            "grad_norm": 3.961684465408325,
+            "learning_rate": 0.0002,
+            "num_tokens": 131.0,
+            "mean_token_accuracy": 0.42241379618644714,
+            "epoch": 0.046511627906976744,
+            "step": 1,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.2574,
+            "grad_norm": 3.4807488918304443,
+            "learning_rate": 0.00019047619047619048,
+            "num_tokens": 300.0,
+            "mean_token_accuracy": 0.5513888895511627,
+            "epoch": 0.09302325581395349,
+            "step": 2,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 3.2767,
+            "grad_norm": 5.270153522491455,
+            "learning_rate": 0.00018095238095238095,
+            "num_tokens": 414.0,
+            "mean_token_accuracy": 0.5,
+            "epoch": 0.13953488372093023,
+            "step": 3,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 3.3443,
+            "grad_norm": 3.8215906620025635,
+            "learning_rate": 0.00017142857142857143,
+            "num_tokens": 540.0,
+            "mean_token_accuracy": 0.35098522901535034,
+            "epoch": 0.18604651162790697,
+            "step": 4,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 2.3016934394836426,
+            "eval_runtime": 4.8131,
+            "eval_samples_per_second": 1.039,
+            "eval_steps_per_second": 1.039,
+            "eval_num_tokens": 540.0,
+            "eval_mean_token_accuracy": 0.6225178301334381,
+            "epoch": 0.18604651162790697,
+            "step": 4,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.3075,
+            "grad_norm": 4.983921527862549,
+            "learning_rate": 0.00016190476190476192,
+            "num_tokens": 674.0,
+            "mean_token_accuracy": 0.49043063819408417,
+            "epoch": 0.23255813953488372,
+            "step": 5,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 3.7523,
+            "grad_norm": 7.015857696533203,
+            "learning_rate": 0.00015238095238095237,
+            "num_tokens": 809.0,
+            "mean_token_accuracy": 0.4318181872367859,
+            "epoch": 0.27906976744186046,
+            "step": 6,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 1.9258,
+            "grad_norm": 5.584401607513428,
+            "learning_rate": 0.00014285714285714287,
+            "num_tokens": 914.0,
+            "mean_token_accuracy": 0.662393182516098,
+            "epoch": 0.32558139534883723,
+            "step": 7,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 3.0974,
+            "grad_norm": 5.794589519500732,
+            "learning_rate": 0.00013333333333333334,
+            "num_tokens": 1030.0,
+            "mean_token_accuracy": 0.447058841586113,
+            "epoch": 0.37209302325581395,
+            "step": 8,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 2.1512160301208496,
+            "eval_runtime": 4.9877,
+            "eval_samples_per_second": 1.002,
+            "eval_steps_per_second": 1.002,
+            "eval_num_tokens": 1030.0,
+            "eval_mean_token_accuracy": 0.6158511579036713,
+            "epoch": 0.37209302325581395,
+            "step": 8,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.6458,
+            "grad_norm": 3.5475032329559326,
+            "learning_rate": 0.0001238095238095238,
+            "num_tokens": 1183.0,
+            "mean_token_accuracy": 0.443452388048172,
+            "epoch": 0.4186046511627907,
+            "step": 9,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.5148,
+            "grad_norm": 4.2872314453125,
+            "learning_rate": 0.00011428571428571428,
+            "num_tokens": 1293.0,
+            "mean_token_accuracy": 0.5848484933376312,
+            "epoch": 0.46511627906976744,
+            "step": 10,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.4177,
+            "grad_norm": 2.6996374130249023,
+            "learning_rate": 0.00010476190476190477,
+            "num_tokens": 1449.0,
+            "mean_token_accuracy": 0.43779905140399933,
+            "epoch": 0.5116279069767442,
+            "step": 11,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.5787,
+            "grad_norm": 3.2462775707244873,
+            "learning_rate": 9.523809523809524e-05,
+            "num_tokens": 1597.0,
+            "mean_token_accuracy": 0.38760504126548767,
+            "epoch": 0.5581395348837209,
+            "step": 12,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 2.04179048538208,
+            "eval_runtime": 4.4682,
+            "eval_samples_per_second": 1.119,
+            "eval_steps_per_second": 1.119,
+            "eval_num_tokens": 1597.0,
+            "eval_mean_token_accuracy": 0.6350683331489563,
+            "epoch": 0.5581395348837209,
+            "step": 12,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.1093,
+            "grad_norm": 3.1388018131256104,
+            "learning_rate": 8.571428571428571e-05,
+            "num_tokens": 1757.0,
+            "mean_token_accuracy": 0.5633640438318253,
+            "epoch": 0.6046511627906976,
+            "step": 13,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 1.2242,
+            "grad_norm": 2.433384656906128,
+            "learning_rate": 7.619047619047618e-05,
+            "num_tokens": 1914.0,
+            "mean_token_accuracy": 0.7150072157382965,
+            "epoch": 0.6511627906976745,
+            "step": 14,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.7823,
+            "grad_norm": 3.657255172729492,
+            "learning_rate": 6.666666666666667e-05,
+            "num_tokens": 2044.0,
+            "mean_token_accuracy": 0.4027777761220932,
+            "epoch": 0.6976744186046512,
+            "step": 15,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 3.4801,
+            "grad_norm": 3.810328245162964,
+            "learning_rate": 5.714285714285714e-05,
+            "num_tokens": 2192.0,
+            "mean_token_accuracy": 0.28431373089551926,
+            "epoch": 0.7441860465116279,
+            "step": 16,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 1.9708589315414429,
+            "eval_runtime": 5.3803,
+            "eval_samples_per_second": 0.929,
+            "eval_steps_per_second": 0.929,
+            "eval_num_tokens": 2192.0,
+            "eval_mean_token_accuracy": 0.639235007762909,
+            "epoch": 0.7441860465116279,
+            "step": 16,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 1.872,
+            "grad_norm": 6.565688133239746,
+            "learning_rate": 4.761904761904762e-05,
+            "num_tokens": 2303.0,
+            "mean_token_accuracy": 0.5729166567325592,
+            "epoch": 0.7906976744186046,
+            "step": 17,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.4782,
+            "grad_norm": 3.120392084121704,
+            "learning_rate": 3.809523809523809e-05,
+            "num_tokens": 2465.0,
+            "mean_token_accuracy": 0.4993552565574646,
+            "epoch": 0.8372093023255814,
+            "step": 18,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 1.9438,
+            "grad_norm": 5.392539024353027,
+            "learning_rate": 2.857142857142857e-05,
+            "num_tokens": 2574.0,
+            "mean_token_accuracy": 0.5303030461072922,
+            "epoch": 0.8837209302325582,
+            "step": 19,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.1015,
+            "grad_norm": 3.497633934020996,
+            "learning_rate": 1.9047619047619046e-05,
+            "num_tokens": 2718.0,
+            "mean_token_accuracy": 0.5683229863643646,
+            "epoch": 0.9302325581395349,
+            "step": 20,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 1.9398136138916016,
+            "eval_runtime": 4.8863,
+            "eval_samples_per_second": 1.023,
+            "eval_steps_per_second": 1.023,
+            "eval_num_tokens": 2718.0,
+            "eval_mean_token_accuracy": 0.639235007762909,
+            "epoch": 0.9302325581395349,
+            "step": 20,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.3842,
+            "grad_norm": 3.185417413711548,
+            "learning_rate": 9.523809523809523e-06,
+            "num_tokens": 2871.0,
+            "mean_token_accuracy": 0.44285716116428375,
+            "epoch": 0.9767441860465116,
+            "step": 21,
+            "gpu_bytes": null
+          },
+          {
+            "train_runtime": 152.6116,
+            "train_samples_per_second": 0.282,
+            "train_steps_per_second": 0.138,
+            "total_flos": 6183780109056.0,
+            "train_loss": 2.5719930614743913,
+            "epoch": 0.9767441860465116,
+            "step": 21,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 1.9377288818359375,
+            "eval_runtime": 5.533,
+            "eval_samples_per_second": 0.904,
+            "eval_steps_per_second": 0.904,
+            "eval_num_tokens": 2871.0,
+            "eval_mean_token_accuracy": 0.639235007762909,
+            "epoch": 0.9767441860465116,
+            "step": 21,
+            "gpu_bytes": null
+          }
+        ],
+        "checkpoints": [
+          "checkpoint-16",
+          "checkpoint-21"
+        ],
+        "pid": 3602,
+        "trainable_parameters": 1081344,
+        "total_parameters": 495114112,
+        "initial_adapter_sha256": "ae492ad0067a2e72e37453363983f253e1fef553bac178daefbed14106ef742b",
+        "total_steps": 21,
+        "duration_seconds": 162.40723967552185,
+        "validation_loss": 1.9377288818359375,
+        "final_adapter_sha256": "8c8efce630a23347085bf949050c201f14aa3503bc24c36fa703240bf4a150ea",
+        "adapter_bytes": 4338000,
+        "weights_updated": true,
+        "tokens_processed": 2871
+      },
+      {
+        "id": "python-smoke-01",
+        "status": "completed",
+        "config": {
+          "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+          "method": "lora",
+          "rank": 4,
+          "alpha": 8,
+          "dropout": 0.05,
+          "learning_rate": 0.0002,
+          "epochs": 1,
+          "batch_size": 1,
+          "gradient_accumulation": 1,
+          "max_length": 128,
+          "seed": 42,
+          "max_steps": 4,
+          "eval_steps": 2,
+          "save_steps": 2,
+          "checkpointing": true,
+          "targets": [
+            "q_proj",
+            "v_proj"
+          ],
+          "optimizer": "adamw_torch",
+          "warmup_ratio": 0,
+          "scheduler": "linear"
+        },
+        "model_revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+        "dataset_digest": "17f0a9e9bc37b1cffa01ee56bc1d7d828f8b23e93e7d591636a6904571881346",
+        "hardware": {
+          "device": "cpu",
+          "name": "CPU",
+          "vram_bytes": null,
+          "bf16": false
+        },
+        "started_at": "2026-12-06T18:17:59.825398+00:00",
+        "started_unix": 1796581079.8254733,
+        "step": 4,
+        "logs": [
+          {
+            "loss": 3.5399,
+            "grad_norm": 2.6982357501983643,
+            "learning_rate": 0.0002,
+            "num_tokens": 67.0,
+            "mean_token_accuracy": 0.3448275923728943,
+            "epoch": 0.023255813953488372,
+            "step": 1,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 3.4778,
+            "grad_norm": 2.473741054534912,
+            "learning_rate": 0.00015000000000000001,
+            "num_tokens": 131.0,
+            "mean_token_accuracy": 0.5,
+            "epoch": 0.046511627906976744,
+            "step": 2,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 2.4776458740234375,
+            "eval_runtime": 5.1551,
+            "eval_samples_per_second": 0.97,
+            "eval_steps_per_second": 0.97,
+            "eval_num_tokens": 131.0,
+            "eval_mean_token_accuracy": 0.6102956056594848,
+            "epoch": 0.046511627906976744,
+            "step": 2,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.7634,
+            "grad_norm": 2.4972658157348633,
+            "learning_rate": 0.0001,
+            "num_tokens": 189.0,
+            "mean_token_accuracy": 0.5333333611488342,
+            "epoch": 0.06976744186046512,
+            "step": 3,
+            "gpu_bytes": null
+          },
+          {
+            "loss": 2.1773,
+            "grad_norm": 1.950881838798523,
+            "learning_rate": 5e-05,
+            "num_tokens": 300.0,
+            "mean_token_accuracy": 0.5694444179534912,
+            "epoch": 0.09302325581395349,
+            "step": 4,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 2.4680914878845215,
+            "eval_runtime": 5.972,
+            "eval_samples_per_second": 0.837,
+            "eval_steps_per_second": 0.837,
+            "eval_num_tokens": 300.0,
+            "eval_mean_token_accuracy": 0.6102956056594848,
+            "epoch": 0.09302325581395349,
+            "step": 4,
+            "gpu_bytes": null
+          },
+          {
+            "train_runtime": 35.9486,
+            "train_samples_per_second": 0.111,
+            "train_steps_per_second": 0.111,
+            "total_flos": 644703206400.0,
+            "train_loss": 2.9896132946014404,
+            "epoch": 0.09302325581395349,
+            "step": 4,
+            "gpu_bytes": null
+          },
+          {
+            "eval_loss": 2.4680914878845215,
+            "eval_runtime": 5.1541,
+            "eval_samples_per_second": 0.97,
+            "eval_steps_per_second": 0.97,
+            "eval_num_tokens": 300.0,
+            "eval_mean_token_accuracy": 0.6102956056594848,
+            "epoch": 0.09302325581395349,
+            "step": 4,
+            "gpu_bytes": null
+          }
+        ],
+        "checkpoints": [
+          "checkpoint-2",
+          "checkpoint-4"
+        ],
+        "pid": 1367,
+        "trainable_parameters": 270336,
+        "total_parameters": 494303104,
+        "initial_adapter_sha256": "e673346c121dbfb403b6e1a8157d35c8ee672b4f4da34abf4434f18cff3e1522",
+        "total_steps": 4,
+        "duration_seconds": 43.439218044281006,
+        "validation_loss": 2.4680914878845215,
+        "final_adapter_sha256": "5855cc65ef9ffe98d9af681ffd9af036aab8c689b3baa95c944221370391b55a",
+        "adapter_bytes": 1093728,
+        "weights_updated": true,
+        "tokens_processed": 300
+      }
+    ]
+  },
+  "/training/status": {
+    "latest": {
+      "id": "python-lora-pilot",
+      "status": "completed",
+      "config": {
+        "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+        "method": "lora",
+        "rank": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "learning_rate": 0.0002,
+        "epochs": 1,
+        "batch_size": 1,
+        "gradient_accumulation": 2,
+        "max_length": 192,
+        "seed": 42,
+        "max_steps": -1,
+        "eval_steps": 4,
+        "save_steps": 8,
+        "checkpointing": true,
+        "targets": [
+          "q_proj",
+          "v_proj"
+        ],
+        "optimizer": "adamw_torch",
+        "warmup_ratio": 0,
+        "scheduler": "linear"
+      },
+      "model_revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+      "dataset_digest": "17f0a9e9bc37b1cffa01ee56bc1d7d828f8b23e93e7d591636a6904571881346",
+      "hardware": {
+        "device": "cpu",
+        "name": "CPU",
+        "vram_bytes": null,
+        "bf16": false
+      },
+      "started_at": "2026-12-06T18:22:19.057781+00:00",
+      "started_unix": 1796581339.0577946,
+      "step": 21,
+      "logs": [
+        {
+          "loss": 3.5181,
+          "grad_norm": 3.961684465408325,
+          "learning_rate": 0.0002,
+          "num_tokens": 131.0,
+          "mean_token_accuracy": 0.42241379618644714,
+          "epoch": 0.046511627906976744,
+          "step": 1,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.2574,
+          "grad_norm": 3.4807488918304443,
+          "learning_rate": 0.00019047619047619048,
+          "num_tokens": 300.0,
+          "mean_token_accuracy": 0.5513888895511627,
+          "epoch": 0.09302325581395349,
+          "step": 2,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 3.2767,
+          "grad_norm": 5.270153522491455,
+          "learning_rate": 0.00018095238095238095,
+          "num_tokens": 414.0,
+          "mean_token_accuracy": 0.5,
+          "epoch": 0.13953488372093023,
+          "step": 3,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 3.3443,
+          "grad_norm": 3.8215906620025635,
+          "learning_rate": 0.00017142857142857143,
+          "num_tokens": 540.0,
+          "mean_token_accuracy": 0.35098522901535034,
+          "epoch": 0.18604651162790697,
+          "step": 4,
+          "gpu_bytes": null
+        },
+        {
+          "eval_loss": 2.3016934394836426,
+          "eval_runtime": 4.8131,
+          "eval_samples_per_second": 1.039,
+          "eval_steps_per_second": 1.039,
+          "eval_num_tokens": 540.0,
+          "eval_mean_token_accuracy": 0.6225178301334381,
+          "epoch": 0.18604651162790697,
+          "step": 4,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.3075,
+          "grad_norm": 4.983921527862549,
+          "learning_rate": 0.00016190476190476192,
+          "num_tokens": 674.0,
+          "mean_token_accuracy": 0.49043063819408417,
+          "epoch": 0.23255813953488372,
+          "step": 5,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 3.7523,
+          "grad_norm": 7.015857696533203,
+          "learning_rate": 0.00015238095238095237,
+          "num_tokens": 809.0,
+          "mean_token_accuracy": 0.4318181872367859,
+          "epoch": 0.27906976744186046,
+          "step": 6,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 1.9258,
+          "grad_norm": 5.584401607513428,
+          "learning_rate": 0.00014285714285714287,
+          "num_tokens": 914.0,
+          "mean_token_accuracy": 0.662393182516098,
+          "epoch": 0.32558139534883723,
+          "step": 7,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 3.0974,
+          "grad_norm": 5.794589519500732,
+          "learning_rate": 0.00013333333333333334,
+          "num_tokens": 1030.0,
+          "mean_token_accuracy": 0.447058841586113,
+          "epoch": 0.37209302325581395,
+          "step": 8,
+          "gpu_bytes": null
+        },
+        {
+          "eval_loss": 2.1512160301208496,
+          "eval_runtime": 4.9877,
+          "eval_samples_per_second": 1.002,
+          "eval_steps_per_second": 1.002,
+          "eval_num_tokens": 1030.0,
+          "eval_mean_token_accuracy": 0.6158511579036713,
+          "epoch": 0.37209302325581395,
+          "step": 8,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.6458,
+          "grad_norm": 3.5475032329559326,
+          "learning_rate": 0.0001238095238095238,
+          "num_tokens": 1183.0,
+          "mean_token_accuracy": 0.443452388048172,
+          "epoch": 0.4186046511627907,
+          "step": 9,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.5148,
+          "grad_norm": 4.2872314453125,
+          "learning_rate": 0.00011428571428571428,
+          "num_tokens": 1293.0,
+          "mean_token_accuracy": 0.5848484933376312,
+          "epoch": 0.46511627906976744,
+          "step": 10,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.4177,
+          "grad_norm": 2.6996374130249023,
+          "learning_rate": 0.00010476190476190477,
+          "num_tokens": 1449.0,
+          "mean_token_accuracy": 0.43779905140399933,
+          "epoch": 0.5116279069767442,
+          "step": 11,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.5787,
+          "grad_norm": 3.2462775707244873,
+          "learning_rate": 9.523809523809524e-05,
+          "num_tokens": 1597.0,
+          "mean_token_accuracy": 0.38760504126548767,
+          "epoch": 0.5581395348837209,
+          "step": 12,
+          "gpu_bytes": null
+        },
+        {
+          "eval_loss": 2.04179048538208,
+          "eval_runtime": 4.4682,
+          "eval_samples_per_second": 1.119,
+          "eval_steps_per_second": 1.119,
+          "eval_num_tokens": 1597.0,
+          "eval_mean_token_accuracy": 0.6350683331489563,
+          "epoch": 0.5581395348837209,
+          "step": 12,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.1093,
+          "grad_norm": 3.1388018131256104,
+          "learning_rate": 8.571428571428571e-05,
+          "num_tokens": 1757.0,
+          "mean_token_accuracy": 0.5633640438318253,
+          "epoch": 0.6046511627906976,
+          "step": 13,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 1.2242,
+          "grad_norm": 2.433384656906128,
+          "learning_rate": 7.619047619047618e-05,
+          "num_tokens": 1914.0,
+          "mean_token_accuracy": 0.7150072157382965,
+          "epoch": 0.6511627906976745,
+          "step": 14,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.7823,
+          "grad_norm": 3.657255172729492,
+          "learning_rate": 6.666666666666667e-05,
+          "num_tokens": 2044.0,
+          "mean_token_accuracy": 0.4027777761220932,
+          "epoch": 0.6976744186046512,
+          "step": 15,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 3.4801,
+          "grad_norm": 3.810328245162964,
+          "learning_rate": 5.714285714285714e-05,
+          "num_tokens": 2192.0,
+          "mean_token_accuracy": 0.28431373089551926,
+          "epoch": 0.7441860465116279,
+          "step": 16,
+          "gpu_bytes": null
+        },
+        {
+          "eval_loss": 1.9708589315414429,
+          "eval_runtime": 5.3803,
+          "eval_samples_per_second": 0.929,
+          "eval_steps_per_second": 0.929,
+          "eval_num_tokens": 2192.0,
+          "eval_mean_token_accuracy": 0.639235007762909,
+          "epoch": 0.7441860465116279,
+          "step": 16,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 1.872,
+          "grad_norm": 6.565688133239746,
+          "learning_rate": 4.761904761904762e-05,
+          "num_tokens": 2303.0,
+          "mean_token_accuracy": 0.5729166567325592,
+          "epoch": 0.7906976744186046,
+          "step": 17,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.4782,
+          "grad_norm": 3.120392084121704,
+          "learning_rate": 3.809523809523809e-05,
+          "num_tokens": 2465.0,
+          "mean_token_accuracy": 0.4993552565574646,
+          "epoch": 0.8372093023255814,
+          "step": 18,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 1.9438,
+          "grad_norm": 5.392539024353027,
+          "learning_rate": 2.857142857142857e-05,
+          "num_tokens": 2574.0,
+          "mean_token_accuracy": 0.5303030461072922,
+          "epoch": 0.8837209302325582,
+          "step": 19,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.1015,
+          "grad_norm": 3.497633934020996,
+          "learning_rate": 1.9047619047619046e-05,
+          "num_tokens": 2718.0,
+          "mean_token_accuracy": 0.5683229863643646,
+          "epoch": 0.9302325581395349,
+          "step": 20,
+          "gpu_bytes": null
+        },
+        {
+          "eval_loss": 1.9398136138916016,
+          "eval_runtime": 4.8863,
+          "eval_samples_per_second": 1.023,
+          "eval_steps_per_second": 1.023,
+          "eval_num_tokens": 2718.0,
+          "eval_mean_token_accuracy": 0.639235007762909,
+          "epoch": 0.9302325581395349,
+          "step": 20,
+          "gpu_bytes": null
+        },
+        {
+          "loss": 2.3842,
+          "grad_norm": 3.185417413711548,
+          "learning_rate": 9.523809523809523e-06,
+          "num_tokens": 2871.0,
+          "mean_token_accuracy": 0.44285716116428375,
+          "epoch": 0.9767441860465116,
+          "step": 21,
+          "gpu_bytes": null
+        },
+        {
+          "train_runtime": 152.6116,
+          "train_samples_per_second": 0.282,
+          "train_steps_per_second": 0.138,
+          "total_flos": 6183780109056.0,
+          "train_loss": 2.5719930614743913,
+          "epoch": 0.9767441860465116,
+          "step": 21,
+          "gpu_bytes": null
+        },
+        {
+          "eval_loss": 1.9377288818359375,
+          "eval_runtime": 5.533,
+          "eval_samples_per_second": 0.904,
+          "eval_steps_per_second": 0.904,
+          "eval_num_tokens": 2871.0,
+          "eval_mean_token_accuracy": 0.639235007762909,
+          "epoch": 0.9767441860465116,
+          "step": 21,
+          "gpu_bytes": null
+        }
+      ],
+      "checkpoints": [
+        "checkpoint-16",
+        "checkpoint-21"
+      ],
+      "pid": 3602,
+      "trainable_parameters": 1081344,
+      "total_parameters": 495114112,
+      "initial_adapter_sha256": "ae492ad0067a2e72e37453363983f253e1fef553bac178daefbed14106ef742b",
+      "total_steps": 21,
+      "duration_seconds": 162.40723967552185,
+      "validation_loss": 1.9377288818359375,
+      "final_adapter_sha256": "8c8efce630a23347085bf949050c201f14aa3503bc24c36fa703240bf4a150ea",
+      "adapter_bytes": 4338000,
+      "weights_updated": true,
+      "tokens_processed": 2871
+    },
+    "admin_enabled": false
+  },
+  "/evaluation/results": {
+    "created_at": "2026-12-06T18:25:07.963032+00:00",
+    "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+    "hardware": {
+      "device": "cpu",
+      "name": "CPU",
+      "vram_bytes": null,
+      "bf16": false
+    },
+    "max_tokens": 96,
+    "temperature": 0,
+    "seed": 42,
+    "nf4": false,
+    "count": 4,
+    "dataset_digest": "17f0a9e9bc37b1cffa01ee56bc1d7d828f8b23e93e7d591636a6904571881346",
+    "task_digest": "bb202e10f9fb070b97e1ca12b90f18909c1e5464b2ce2b4303d5509076e82f79",
+    "sandbox_image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "variants": [
+      {
+        "label": "Original model",
+        "run": null,
+        "method": "base",
+        "pass_at_1": 1,
+        "unit_pass_rate": 1.0,
+        "syntax_validity": 1,
+        "instruction_following": 0.5,
+        "latency_seconds": 13.630106078249952,
+        "tokens_per_second": 7.04323205181731,
+        "validation_loss": 2.332716142430025,
+        "peak_gpu_bytes": null,
+        "base_bytes": 988097824,
+        "adapter_bytes": 0,
+        "dtype": "torch.float32"
+      },
+      {
+        "label": "LORA · python-lora-pilot",
+        "run": "python-lora-pilot",
+        "method": "lora",
+        "pass_at_1": 1,
+        "unit_pass_rate": 1.0,
+        "syntax_validity": 1,
+        "instruction_following": 0.875,
+        "latency_seconds": 4.080513649000011,
+        "tokens_per_second": 6.0654128693002525,
+        "validation_loss": 1.8333245017170128,
+        "peak_gpu_bytes": null,
+        "base_bytes": 988097824,
+        "adapter_bytes": 4338000,
+        "dtype": "torch.float32"
+      }
+    ],
+    "questions": [
+      {
+        "id": "clamp",
+        "prompt": "Write a Python function clamp(x, low, high) that returns x bounded inclusively between low and high. Assume low <= high. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "Original model",
+        "variant": "base",
+        "answer": "```python\ndef clamp(x, low, high):\n    \"\"\"\n    Clamp the value x to be within the range [low, high].\n    \n    Parameters:\n    - x: The value to be clamped.\n    - low: The lower bound of the range.\n    - high: The upper bound of the range.\n    \n    Returns:\n    - The clamped value.\n    \"\"\"\n    return max(low, min(high, x))\n```\n\nThis function takes three parameters:",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 0.5,
+        "seconds": 13.568514061999963,
+        "tokens": 96,
+        "tokens_per_second": 7.075203634041107
+      },
+      {
+        "id": "odd-count",
+        "prompt": "Write a Python function count_odd(values) that counts odd integers in a list. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "Original model",
+        "variant": "base",
+        "answer": "```python\ndef count_odd(values):\n    \"\"\"\n    Counts the number of odd integers in a given list.\n\n    Args:\n    values (list): A list of integers.\n\n    Returns:\n    int: The count of odd integers in the list.\n    \"\"\"\n    return sum(1 for value in values if value % 2 != 0)\n```\n\nThis function uses a generator expression within the `sum()` function to iterate over each element in the input list `values`.",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 0.5,
+        "seconds": 13.529908962999912,
+        "tokens": 96,
+        "tokens_per_second": 7.095391422257911
+      },
+      {
+        "id": "last-digit",
+        "prompt": "Write a Python function last_digit(n) that returns the last decimal digit of the absolute value of an integer. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "Original model",
+        "variant": "base",
+        "answer": "```python\ndef last_digit(n):\n    \"\"\"\n    Returns the last decimal digit of the absolute value of an integer.\n    \n    Args:\n    n (int): The integer whose last digit is to be found.\n    \n    Returns:\n    int: The last decimal digit of the absolute value of n.\n    \"\"\"\n    return abs(n) % 10\n```\n\nThis function takes an integer `n` as input and returns its last decimal digit by using the modulus operator",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 0.5,
+        "seconds": 13.63920964700003,
+        "tokens": 96,
+        "tokens_per_second": 7.038531006165404
+      },
+      {
+        "id": "pairwise-sums",
+        "prompt": "Write a Python function pair_sums(values) that returns sums of adjacent pairs as a list. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "Original model",
+        "variant": "base",
+        "answer": "```python\ndef pair_sums(values):\n    \"\"\"\n    Returns a list of sums of adjacent pairs in the given list.\n    \n    Args:\n    values (list): A list of integers.\n    \n    Returns:\n    list: A list containing the sums of adjacent pairs.\n    \"\"\"\n    return [values[i] + values[i+1] for i in range(len(values)-1)]\n```\n\nThis function iterates through the list of integers, checking each pair of adjacent elements",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 0.5,
+        "seconds": 13.782791640999903,
+        "tokens": 96,
+        "tokens_per_second": 6.965207230908662
+      },
+      {
+        "id": "clamp",
+        "prompt": "Write a Python function clamp(x, low, high) that returns x bounded inclusively between low and high. Assume low <= high. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "LORA · python-lora-pilot",
+        "variant": "adapter",
+        "answer": "```python\ndef clamp(x, low, high):\n    return max(low, min(high, x))\n```",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 1.0,
+        "seconds": 3.569464210000092,
+        "tokens": 23,
+        "tokens_per_second": 6.443544085850187
+      },
+      {
+        "id": "odd-count",
+        "prompt": "Write a Python function count_odd(values) that counts odd integers in a list. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "LORA · python-lora-pilot",
+        "variant": "adapter",
+        "answer": "def count_odd(values):\n    return sum(1 for value in values if value % 2 != 0)",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 0.5,
+        "seconds": 3.713880625999991,
+        "tokens": 24,
+        "tokens_per_second": 6.4622432482029
+      },
+      {
+        "id": "last-digit",
+        "prompt": "Write a Python function last_digit(n) that returns the last decimal digit of the absolute value of an integer. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "LORA · python-lora-pilot",
+        "variant": "adapter",
+        "answer": "```python\ndef last_digit(n):\n    return abs(n) % 10\n```",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 1.0,
+        "seconds": 3.7906664199999796,
+        "tokens": 20,
+        "tokens_per_second": 5.27611712137944
+      },
+      {
+        "id": "pairwise-sums",
+        "prompt": "Write a Python function pair_sums(values) that returns sums of adjacent pairs as a list. Return only one Python code block.",
+        "source": "FineTuneLab held-out • MIT",
+        "model_label": "LORA · python-lora-pilot",
+        "variant": "adapter",
+        "answer": "```python\ndef pair_sums(values):\n    return [values[i] + values[i+1] for i in range(len(values)-1)]\n```",
+        "syntax_valid": true,
+        "tests": [
+          true,
+          true,
+          true
+        ],
+        "instruction_score": 1.0,
+        "seconds": 5.248043339999981,
+        "tokens": 32,
+        "tokens_per_second": 6.0975106200247415
+      }
+    ]
+  },
+  "/health": {
+    "status": "ok",
+    "mode": "recorded"
+  },
+  "/system/metrics": {
+    "device": "CPU",
+    "gpu": null
+  },
+  "/models": {
+    "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+    "mode": "recorded",
+    "status": "recorded",
+    "adapter": true,
+    "adapter_run": "python-lora-pilot",
+    "error": null
+  }
+}
