@@ -1,0 +1,35 @@
+{
+  "name": "finetunelab-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.6",
+    "@fontsource/jetbrains-mono": "5.2.6",
+    "@monaco-editor/react": "4.7.0",
+    "framer-motion": "12.23.12",
+    "lucide-react": "0.468.0",
+    "monaco-editor": "0.52.2",
+    "motion-dom": "12.23.12",
+    "motion-utils": "12.23.6",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "react-markdown": "10.1.0",
+    "recharts": "3.1.2",
+    "rehype-highlight": "7.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "@types/react-dom": "19.1.9",
+    "@vitejs/plugin-react": "4.7.0",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.2",
+    "vite": "6.3.5"
+  }
+}

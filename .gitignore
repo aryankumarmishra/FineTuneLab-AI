@@ -23,3 +23,9 @@ artifacts/.training.lock
 *.pth
 *.safetensors
 !artifacts/runs/*/adapter/adapter_model.safetensors
+artifacts/.admin.lock
+artifacts/configs/
+frontend/dist-pages/
+frontend/public/evaluation.csv
+frontend/public/evaluation.json
+frontend/public/expanded.json

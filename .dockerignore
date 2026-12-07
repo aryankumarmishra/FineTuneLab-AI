@@ -1,0 +1,12 @@
+.git
+**/__pycache__
+**/.pytest_cache
+**/node_modules
+frontend/dist*
+frontend/public/recorded.json
+**/checkpoint-*
+**/*.sqlite*
+.env
+.venv
+artifacts/configs
+docs/screenshots

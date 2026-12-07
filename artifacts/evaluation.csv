@@ -1,0 +1,160 @@
+variant,id,prompt,response,seconds,tokens,tokens_per_second,passed,tests,syntax_valid,instruction_score
+base,ends,Write a Python function named end_chars. Return the first and last characters of a nonempty string as one string. For an empty string return an empty string. Return only the function in a Python code block.,"```python
+def end_chars(s):
+    """"""
+    Return the first and last characters of a nonempty string as one string.
+    
+    Args:
+    s (str): The input string.
+    
+    Returns:
+    str: A string containing the first and last characters of the input string.
+    """"""
+    if not s:
+        return """"
+    else:
+        return s[0] + s[-1]
+
+# Check function to verify the correctness of the solution
+def check_solution():
+    assert end_chars(""hello"") == ""he"", ""Test case 1 failed""
+    assert end_chars("""") == """", ""Test case 2 failed""
+    assert end_chars(""a"") == ""a"", ""Test case 3 failed""
+    assert end_chars(""ab"") == ""ab"", ""Test case 4 failed""
+    print(""All test cases passed!"")
+
+check_solution()
+```
+
+This Python code snippet defines a function `end_chars` that takes a string `s` as input and returns a new string containing the first and last characters of `s`. It includes a check function with provided data points to verify the correctness of the generated function.",33.926694948999966,233,6.867748254000438,0,3,True,0.5
+base,odd-square,"Write a Python function named odd_squares. Return a list of the squares of the odd integers in the input list, preserving order. Return only the function in a Python code block.","```python
+def odd_squares(numbers):
+    """"""
+    Given a list of integers, return a list containing the squares of the odd integers in the input list,
+    preserving the order of the original list.
+    
+    Example:
+    >>> odd_squares([1, 2, 3, 4, 5])
+    [1, 9, 25]
+    """"""
+    return [x**2 for x in numbers if x % 2 != 0]
+
+# Check function to verify the correctness of the solution
+def check_solution():
+    assert odd_squares([1, 2, 3, 4, 5]) == [1, 9, 25], ""Test case 1 failed""
+    assert odd_squares([-1, -2, -3, -4, -5]) == [], ""Test case 2 failed""
+    assert odd_squares([0, 1, 2, 3, 4, 5]) == [0, 1, 4, 9, 16], ""Test case 3 failed""
+    assert odd_squares([10, 20, 30, 40, 50]) == [10",36.891945047000036,256,6.939184140978691,0,3,False,0.0
+base,spaces,Write a Python function named hyphenate. Replace each run of whitespace in a string with a single hyphen and strip leading and trailing whitespace. Return only the function in a Python code block.,"```python
+def hyphenate(text):
+    """"""
+    Replace each run of whitespace in the input text with a single hyphen and strip leading and trailing whitespace.
+    
+    Args:
+    text (str): The input string to be processed.
+    
+    Returns:
+    str: The processed string with hyphens replaced and leading/trailing whitespace removed.
+    """"""
+    # Replace multiple spaces with a single hyphen
+    return text.replace("" "", ""-"")
+
+# Example usage:
+print(hyphenate(""Hello World""))  # Output: ""Hello-World""
+print(hyphenate(""This  is   a test""))  # Output: ""This-is-a-test""
+print(hyphenate("" Leading and trailing""))  # Output: ""Leading-trailing""
+```
+
+This Python function `hyphenate` takes a string as input, replaces all sequences of whitespace with a single hyphen, and then removes any leading or trailing whitespace. It demonstrates how to use string methods to achieve this task efficiently.",35.3009185410001,206,5.835542204397378,1,3,True,0.5
+base,neg-count,Write a Python function named count_negative. Count strictly negative numbers in a list of numbers. Return only the function in a Python code block.,"```python
+def count_negative(numbers):
+    """"""
+    Counts the number of strictly negative numbers in a given list of numbers.
+    
+    Parameters:
+    numbers (list): A list of integers.
+    
+    Returns:
+    int: The count of strictly negative numbers in the list.
+    """"""
+    return sum(1 for num in numbers if num < 0)
+
+# Example usage:
+print(count_negative([-1, -2, -3, -4]))  # Output: 4
+print(count_negative([1, 2, 3, 4]))   # Output: 0
+print(count_negative([-5, -6, -7, -8])) # Output: 4
+```
+
+This function iterates through each number in the provided list and uses a generator expression to check if the number is less than zero. If it is, the generator yields `True`, indicating that the number is a strictly negative number. The `sum` function then adds up all these `True` values, effectively counting the total number of such numbers.",49.24508765099995,215,4.365917703786121,3,3,True,0.5
+cpu-smoke-01,ends,Write a Python function named end_chars. Return the first and last characters of a nonempty string as one string. For an empty string return an empty string. Return only the function in a Python code block.,"```python
+def end_chars(s):
+    """"""
+    Return the first and last characters of a nonempty string as one string.
+    
+    Args:
+    s (str): The input string.
+    
+    Returns:
+    str: A string containing the first and last characters of the input string.
+    """"""
+    if not s:
+        return """"
+    else:
+        return s[0] + s[-1]
+```
+
+This function, `end_chars`, takes a string `s` as input and returns a new string that is the concatenation of the first and last characters of the input string. If the input string is empty, it returns an empty string.",21.071127772999944,135,6.406871120253273,3,3,True,0.5
+cpu-smoke-01,odd-square,"Write a Python function named odd_squares. Return a list of the squares of the odd integers in the input list, preserving order. Return only the function in a Python code block.","```python
+def odd_squares(numbers):
+    """"""
+    Given a list of integers, return a list containing the squares of the odd integers in the input list,
+    preserving the order of the original list.
+    
+    Example:
+    >>> odd_squares([1, 2, 3, 4, 5])
+    [1, 9, 25]
+    """"""
+    return [x**2 for x in numbers if x % 2 != 0]
+
+# Check function to verify the correctness of the solution
+def check_solution():
+    assert odd_squares([1, 2, 3, 4, 5]) == [1, 9, 25], ""Test case 1 failed""
+    assert odd_squares([-1, -2, -3, -4, -5]) == [], ""Test case 2 failed""
+    assert odd_squares([0, 1, 2, 3, 4, 5]) == [0, 1, 4, 9, 16], ""Test case 3 failed""
+    print(""All test cases passed!"")
+
+check_solution()
+```
+
+This Python code snippet defines a function `odd_squares` that takes a list",41.967956694999884,256,6.099891921364382,0,3,True,0.5
+cpu-smoke-01,spaces,Write a Python function named hyphenate. Replace each run of whitespace in a string with a single hyphen and strip leading and trailing whitespace. Return only the function in a Python code block.,"```python
+def hyphenate(text):
+    """"""
+    Replace each run of whitespace in the input text with a single hyphen and strip leading and trailing whitespace.
+    
+    Args:
+    text (str): The input string to be processed.
+    
+    Returns:
+    str: The processed string with hyphens replaced and leading/trailing whitespace removed.
+    """"""
+    # Replace multiple spaces with a single hyphen
+    return text.replace("" "", ""-"")
+```
+
+This function takes a string as input, replaces all sequences of whitespace with a single hyphen, and then removes any leading or trailing whitespace from the resulting string.",21.11836845100015,127,6.0137221440506385,1,3,True,0.5
+cpu-smoke-01,neg-count,Write a Python function named count_negative. Count strictly negative numbers in a list of numbers. Return only the function in a Python code block.,"```python
+def count_negative(numbers):
+    """"""
+    Counts the number of strictly negative numbers in a given list of numbers.
+    
+    Parameters:
+    numbers (list): A list of integers.
+    
+    Returns:
+    int: The count of strictly negative numbers in the list.
+    """"""
+    return sum(1 for num in numbers if num < 0)
+```
+
+This function iterates through each number in the provided list, checks if it is less than zero, and counts how many such numbers exist. It uses a generator expression within the `sum` function to efficiently count the numbers.",20.043607776000044,121,6.036837347460163,3,3,True,0.5

@@ -1,0 +1,29 @@
+name: Verify workspace
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements-dev.txt
+      - run: docker pull python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+      - run: TEST_DOCKER=1 python -m pytest -q
+      - run: npm ci --prefix frontend && npm run build --prefix frontend
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          uvicorn backend.main:app --port 3000 > /tmp/lab.log 2>&1 &
+          for attempt in {1..30}; do curl -fsS http://localhost:3000/api/health && break || sleep 1; done
+          python tests/browser_check.py
+      - run: |
+          docker build -t finetunelab:ci .
+          docker run -d -p 7860:7860 finetunelab:ci
+          for attempt in {1..30}; do curl -fsS http://localhost:7860/api/health && exit 0 || sleep 1; done
+          exit 1

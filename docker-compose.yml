@@ -1,0 +1,17 @@
+services:
+  lab:
+    build:
+      context: .
+      args:
+        PROFILE: ${INFERENCE_MODE:-recorded}
+    environment:
+      MODEL_ID: ${MODEL_ID:-Qwen/Qwen2.5-Coder-1.5B-Instruct}
+      ADAPTER_PATH: ${ADAPTER_PATH:-}
+      INFERENCE_MODE: ${INFERENCE_MODE:-recorded}
+      TORCH_THREADS: ${TORCH_THREADS:-2}
+    ports:
+      - "7860:7860"
+    volumes:
+      - model-cache:/data
+volumes:
+  model-cache:

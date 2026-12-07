@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ends",
+    "function": "end_chars",
+    "objective": "Return the first and last characters of a nonempty string as one string. For an empty string return an empty string.",
+    "cases": [
+      [
+        [
+          "cat"
+        ],
+        "ct"
+      ],
+      [
+        [
+          "x"
+        ],
+        "xx"
+      ],
+      [
+        [
+          ""
+        ],
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "odd-square",
+    "function": "odd_squares",
+    "objective": "Return a list of the squares of the odd integers in the input list, preserving order.",
+    "cases": [
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            -3,
+            4
+          ]
+        ],
+        [
+          9
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "spaces",
+    "function": "hyphenate",
+    "objective": "Replace each run of whitespace in a string with a single hyphen and strip leading and trailing whitespace.",
+    "cases": [
+      [
+        [
+          "  a  b  "
+        ],
+        "a-b"
+      ],
+      [
+        [
+          ""
+        ],
+        ""
+      ],
+      [
+        [
+          "one\ntwo"
+        ],
+        "one-two"
+      ]
+    ]
+  },
+  {
+    "id": "neg-count",
+    "function": "count_negative",
+    "objective": "Count strictly negative numbers in a list of numbers.",
+    "cases": [
+      [
+        [
+          [
+            -4,
+            0,
+            3,
+            -2
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          []
+        ],
+        0
+      ],
+      [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        0
+      ]
+    ]
+  }
+]
